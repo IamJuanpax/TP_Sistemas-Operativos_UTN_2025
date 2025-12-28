@@ -1,0 +1,37 @@
+#ifndef FUNCIONES_PROPIAS_H
+#define FUNCIONES_PROPIAS_H
+
+#define _GNU_SOURCE  // Ver para que es esto
+
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <errno.h>
+#include <dirent.h>
+#include <unistd.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <inttypes.h>
+#include <fcntl.h>
+#include <commons/log.h>
+#include <commons/string.h>
+#include <commons/collections/list.h>
+#include <commons/config.h>
+#include "fcb.h" 
+#include "../include/utils_storage.h"
+#include <commons/crypto.h> // Para la deduplicación con MD5
+
+extern t_log* logger; 
+extern config_storage* config;
+
+int storage_create(uint32_t query_id, char* file, char* tag, uint32_t tamanio);
+int storage_truncate(uint32_t query_id, char* file, char* tag, uint32_t nuevo_tamanio);
+int storage_tag(uint32_t query_id, char* file_origen, char* tag_origen, char* file_destino, char* tag_destino);
+int storage_commit(uint32_t query_id, char* file, char* tag);
+int storage_write_block(uint32_t query_id, char* file, char* tag, uint32_t bloque_logico, char* contenido, uint32_t longitud);
+char* storage_read_block(uint32_t query_id, char* file, char* tag, uint32_t bloque_logico, uint32_t* out_longitud);
+int storage_delete_tag(uint32_t query_id, char* file, char* tag);
+
+#endif
